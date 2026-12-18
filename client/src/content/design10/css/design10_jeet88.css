@@ -1,0 +1,55 @@
+:root{
+  --color: #ffffff !important;
+  --block: #1f1f1f;
+  --bg: #0d1417 !important;
+  --bo: #d3112f;
+  --lg: linear-gradient(
+    90deg,
+    var(--secondary-color) 0%,
+    var(--main-color) 100%
+  );
+  --main-color: #d3112f;
+  --secondary-color: #3d4254;
+  --secondary-card: #15161c;
+  --lg-secondary: linear-gradient(
+    90deg,
+    var(--main-color) 20%,
+    var(--secondary-color) 100%
+  );
+  --header-color: var(--main-color);
+  --side-color: var(--secondary-color);
+  --card-lg: linear-gradient(
+    180deg,
+    var(--secondary-color) 0%,
+    var(--main-color) 100%
+  );
+  --secondary-text: var(--main-color);
+}
+.content,
+body{
+  background: var(--secondary-card) !important;
+}
+.app.layout-header-compact .topbar.d10-bar{
+    background: var(--bg) !important;
+}
+.app.layout-nav-rail .sidebar{
+  background: var(--bg) !important;
+}
+.d10-link{
+  background: var(--secondary-color);
+}
+.d10-link.active{
+  background: var(--lg-secondary);
+}
+.d10-dock a{
+  background: var(--secondary-color);
+}
+.d10-dock a.active{
+  background: var(--main-color);
+}
+.d10-foot{
+  background: var(--secondary-card) !important;
+}
+.d10-block-head h3{
+  color: var(--color) !important;
+}

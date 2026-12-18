@@ -1,0 +1,15 @@
+body {
+  color: #f4f6fb;
+  background:
+    radial-gradient(900px 420px at 78% -10%, rgba(245, 197, 66, 0.16), transparent 55%),
+    radial-gradient(700px 480px at 8% 110%, rgba(245, 197, 66, 0.1), transparent 50%),
+    #0c0e13;
+}
+.sidebar {
+  background: linear-gradient(180deg, #1d2330 0%, #141820 100%);
+}
+.nav-link.active,
+.priv.wide {
+  background: linear-gradient(180deg, #ffe08a, #f2b427);
+  color: #2a2108;
+}
