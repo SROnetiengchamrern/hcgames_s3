@@ -7,6 +7,10 @@ const LangContext = createContext(null);
 const HTML_LANG = {
   'np-en': 'en',
   np: 'np',
+  en: 'en',
+  cn: 'cn',
+  th: 'th',
+  vn: 'vn',
   ca: 'ca',
 };
 

@@ -37,13 +37,27 @@ const LOBBY_FILE = {
   slots: 'slots_lobby/slots_lobby',
   sports: 'sports_lobby/sports_lobby',
   crash: 'crash_lobby/crash_lobby',
-  lottery: 'number_lobby/number_lobby',
+  lottery: 'lottery_lobby/lottery_lobby',
+  number: 'number_lobby/number_lobby',
   fishing: 'fishing_lobby/fishing_lobby',
   free: 'free_event/free_event_lobby',
+  arcade: 'arcade_lobby/arcade_lobby',
+  poker: 'poker_lobby/poker_lobby',
+};
+
+const LOBBY_FALLBACK = {
+  lottery: 'number_lobby/number_lobby',
+  number: 'number_lobby/number_lobby',
+  arcade: 'slots_lobby/slots_lobby',
+  poker: 'casino_lobby/casino_lobby',
 };
 
 export function lobbyFor(kind, id) {
   const file = LOBBY_FILE[kind];
   if (!file) throw new Error(`Missing lobby folder for ${kind}`);
-  return pick(lobbies, `./lobby/${file}_${id}.jsx`);
+  const key = `./lobby/${file}_${id}.jsx`;
+  if (lobbies[key]?.default) return lobbies[key].default;
+  const fallback = LOBBY_FALLBACK[kind];
+  if (fallback) return pick(lobbies, `./lobby/${fallback}_${id}.jsx`);
+  return pick(lobbies, key);
 }

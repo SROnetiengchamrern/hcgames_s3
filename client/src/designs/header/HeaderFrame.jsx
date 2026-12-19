@@ -3,8 +3,16 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { api, money } from '../../api';
 import { useAuth } from '../../AuthContext';
 import { Icon, Logo } from '../../icons';
+import { useLang } from '../../lang/LangContext';
 
 const IMG = 'https://d3h1yom8coubmj.cloudfront.net/content/design15/images';
+const LANGS = [
+  { id: 'en', label: 'EN', flag: 'en' },
+  { id: 'cn', label: 'ZH', flag: 'cn' },
+  { id: 'th', label: 'TH', flag: 'th' },
+  { id: 'vn', label: 'VI', flag: 'vn' },
+  { id: 'ca', label: 'KM', flag: 'ca' },
+];
 const NAV = [
   { to: '/', label: 'Home', icon: 'home', end: true },
   { to: '/casino', label: 'Live Casino', icon: 'cards', image: `${IMG}/ico/casino.png` },
@@ -81,19 +89,21 @@ function Privilege({ icon, label, path, tone, wide, needsUser, onDone }) {
 
 function Topbar({ designId, onMenu, navOpen }) {
   const { user, ready, openAuth, logout, setUser, notify } = useAuth();
+  const { lang, setLang } = useLang();
   const [menu, setMenu] = useState(false);
-  const [lang, setLang] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const navigate = useNavigate();
+  const currentLang = LANGS.find((item) => item.id === lang) || LANGS[0];
 
   useEffect(() => {
-    if (!menu && !lang) return undefined;
+    if (!menu && !langOpen) return undefined;
     const close = () => {
       setMenu(false);
-      setLang(false);
+      setLangOpen(false);
     };
     window.addEventListener('click', close);
     return () => window.removeEventListener('click', close);
-  }, [menu, lang]);
+  }, [menu, langOpen]);
 
   async function refresh(event) {
     event.stopPropagation();
@@ -153,14 +163,15 @@ function Topbar({ designId, onMenu, navOpen }) {
       )}
       <Link to="/contact" className="icon-btn" aria-label="Support"><Icon name="headset" /></Link>
       <div className="pop-wrap" onClick={(event) => event.stopPropagation()}>
-        <button type="button" className="icon-btn lang" onClick={() => setLang((open) => !open)} aria-label="Language">
-          EN
+        <button type="button" className="icon-btn lang" onClick={() => setLangOpen((open) => !open)} aria-label="Language">
+          <img src={`${IMG}/lang/${currentLang.flag}.png`} alt={currentLang.label} />
         </button>
-        {lang && (
+        {langOpen && (
           <div className="lang-pop">
-            {['EN', 'ZH', 'TH', 'VI', 'KM'].map((code) => (
-              <button key={code} type="button" onClick={() => { setLang(false); if (code !== 'EN') notify('This demo is shown in English.', 'warn'); }}>
-                {code}
+            {LANGS.map((item) => (
+              <button key={item.id} type="button" onClick={() => { setLang(item.id); setLangOpen(false); }}>
+                <img src={`${IMG}/lang/${item.flag}.png`} alt="" />
+                {item.label}
               </button>
             ))}
           </div>

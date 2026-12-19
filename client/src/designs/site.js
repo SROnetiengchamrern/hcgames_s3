@@ -13,6 +13,6 @@
 //   lobby/cock_lobby/cock_lobby_design1.jsx … cock_lobby_design15.jsx
 //   lobby/slots_lobby, sports_lobby, crash_lobby, fishing_lobby, number_lobby, free_event
 export const site = {
-  design: 'design10',
-  dir: 'jeet88',
+  design: 'design1',
+  dir: 'fafa977',
 };

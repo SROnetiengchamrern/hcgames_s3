@@ -6,7 +6,7 @@
 // home:   slides | rows | mosaic
 // game:   lobby | grid | banners | list
 export const DESIGNS = {
-  design1: { id: 'design1', header: 'bar', nav: 'side', footer: 'columns', home: 'slides', game: 'grid', accent: '#3b82f6', accent2: '#93c5fd', sidebar: '#0f172a', bg: '#0b1220', text: '#f4f6fb', ink: '#0c1220' },
+  design1: { id: 'design1', header: 'bar', nav: 'side', footer: 'columns', home: 'slides', game: 'grid', accent: '#1fbf63', accent2: '#f0c14a', sidebar: '#0b3328', bg: '#0c3d30', text: '#f4fff8', ink: '#062018' },
   design2: { id: 'design2', header: 'bar', nav: 'rail', footer: 'bar', home: 'rows', game: 'grid', accent: '#f97316', accent2: '#fdba74', sidebar: '#1c1410', bg: '#120e0c', text: '#f8f1ea', ink: '#2a1408' },
   design3: { id: 'design3', header: 'split', nav: 'side', footer: 'links', home: 'rows', game: 'grid', accent: '#e11d48', accent2: '#fecdd3', sidebar: '#be123c', bg: '#f4f6fb', text: '#1b2433', ink: '#fff' },
   design4: { id: 'design4', header: 'compact', nav: 'top', footer: 'columns', home: 'mosaic', game: 'list', accent: '#22c55e', accent2: '#bbf7d0', sidebar: '#052e16', bg: '#07140d', text: '#f3fbf6', ink: '#052e16' },

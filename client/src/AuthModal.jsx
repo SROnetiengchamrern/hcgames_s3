@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from './api';
+import { api, CURRENCIES } from './api';
 import { useAuth } from './AuthContext';
 import { useDesign } from './designs/DesignContext';
 import { registerFor } from './designs/load';
@@ -81,7 +81,7 @@ export function AuthModal() {
 
   return (
     <div className="overlay" onClick={closeAuth} role="presentation">
-      <div className={`modal${design.id === 'design10' ? ' modal-d10' : ''}`} role="dialog" aria-modal="true" aria-labelledby="auth-title" onClick={(event) => event.stopPropagation()}>
+      <div className={`modal${design.id === 'design10' ? ' modal-d10' : ''}${design.id === 'design1' ? ' modal-d1' : ''}`} role="dialog" aria-modal="true" aria-labelledby="auth-title" onClick={(event) => event.stopPropagation()}>
         <div className="modal-art">
           <div className="art-glow" />
           <Logo />
@@ -109,7 +109,7 @@ export function AuthModal() {
           )}
           <p id="auth-title" className="welcome-line">Welcome to</p>
           <Logo word />
-          {mode !== 'forgot' && (
+          {mode !== 'forgot' && design.id !== 'design1' && (
             <div className="socials">
               <button type="button" onClick={() => notify('Use the account form in this demo.', 'warn')}>
                 <span className="g">G</span>Google
@@ -126,9 +126,9 @@ export function AuthModal() {
           )}
           {mode === 'forgot' && <h3 className="forgot-title">Reset password</h3>}
           <label className="field">
-            <input aria-label="Account name" placeholder="Account Name" value={form.username} onChange={(event) => set('username', event.target.value)} autoComplete="username" />
+            <input aria-label="Account name" placeholder={design.id === 'design1' ? 'Username' : 'Account Name'} value={form.username} onChange={(event) => set('username', event.target.value)} autoComplete="username" />
           </label>
-          {mode !== 'login' && (
+          {mode !== 'login' && design.id !== 'design1' && (
             <label className="field">
               <input aria-label="Mobile phone" placeholder="Mobile Phone" value={form.phone} onChange={(event) => set('phone', event.target.value)} autoComplete="tel" />
             </label>
@@ -140,6 +140,18 @@ export function AuthModal() {
             </button>
           </label>
           {mode === 'register' && <Register form={form} set={set} show2={show2} setShow2={setShow2} />}
+          {mode !== 'login' && design.id === 'design1' && (
+            <label className="field">
+              <input aria-label="Contact number" placeholder="Contact Number" value={form.phone} onChange={(event) => set('phone', event.target.value)} autoComplete="tel" />
+            </label>
+          )}
+          {mode === 'register' && design.id === 'design1' && (
+            <label className="field">
+              <select aria-label="Currency" value={form.currency} onChange={(event) => set('currency', event.target.value)}>
+                {CURRENCIES.map((code) => <option key={code}>{code}</option>)}
+              </select>
+            </label>
+          )}
           {mode === 'login' && (
             <div className="login-extra">
               <label>
@@ -151,7 +163,7 @@ export function AuthModal() {
           )}
           {error && <p className="form-error">{error}</p>}
           <button className="btn btn-gold btn-block" type="submit" disabled={busy}>
-            {busy ? 'Please wait…' : mode === 'register' ? 'Register' : mode === 'forgot' ? 'Update password' : 'Sign in'}
+            {busy ? 'Please wait…' : mode === 'register' ? (design.id === 'design1' ? 'Submit' : 'Register') : mode === 'forgot' ? 'Update password' : 'Sign in'}
           </button>
           {mode === 'forgot' && (
             <button type="button" className="linkish center" onClick={() => setMode('login')}>Back to sign in</button>

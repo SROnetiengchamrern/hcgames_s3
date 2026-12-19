@@ -1,0 +1,45 @@
+:root {
+    --deep: #fd8a03;
+    --color: #090f207f;
+    --primary-color: #003893;
+    --primary-color-1: #0061ff;
+    --secondary-color: #db133b;
+    --secondary-color-1: #db133b;
+    --secondary-color-2: #a00000;
+    --third-color: #e0e1e5;
+    --third-color-1: #f3f5f6;
+    --theme-color: #e0e1e5;
+    --bg-color: #fff;
+    --text-color: #fff;
+    --text-color-1: #333;
+    --lg-color-2: linear-gradient( to right, var(--secondary-color-2) 0%, var(--secondary-color-1) 100% ) !important;
+    --lg-color: linear-gradient( to left, var(--primary-color-1) 0%, var(--primary-color) 100% ) !important;
+    --lg-color-3: linear-gradient( to right, var(--third-color-1) 0%, var(--third-color) 100% ) !important;
+}
+body,
+.sidebar{
+  background: var(--bg-color);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+.topbar{
+background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8) 70%, transparent);
+box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+.icon-btn,
+.icon-btn:hover, .priv:hover, .nav-link:hover,
+.btn-ghost,
+.nav-link.active, .priv.wide{
+  background: var(--lg-color);
+}
+.user-name{
+  color: var(--text-color-1);
+}
+.caret{
+  color: var(--text-color-1);
+}
+.nav-link{
+  color: var(--text-color-1);
+}
+.balance{
+  background: var(--lg-color);
+}

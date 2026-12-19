@@ -30,6 +30,9 @@ export default function App() {
         <Route path="crash" element={<LobbyPage kind="crash" />} />
         <Route path="fishing" element={<LobbyPage kind="fishing" />} />
         <Route path="lottery" element={<LobbyPage kind="lottery" />} />
+        <Route path="number" element={<LobbyPage kind="number" />} />
+        <Route path="arcade" element={<LobbyPage kind="arcade" />} />
+        <Route path="poker" element={<LobbyPage kind="poker" />} />
         <Route path="cockfight" element={<LobbyPage kind="cockfight" />} />
         <Route path="free-event" element={<LobbyPage kind="free" />} />
         <Route path="promo" element={<Promo />} />

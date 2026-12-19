@@ -1,6 +1,5 @@
-import { LobbyFrame } from '../LobbyFrame';
-import Title from '../../title/title_design1';
+import LobbyDesign1 from '../LobbyDesign1';
 
 export default function CockfightLobbyDesign1() {
-  return <LobbyFrame id="cockfight" Title={Title} />;
+  return <LobbyDesign1 kind="cockfight" />;
 }
